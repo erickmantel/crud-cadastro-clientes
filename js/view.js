@@ -61,10 +61,10 @@ export const editNameModal = (nameClient) => {
 
 export const getClientFormData = () => {
     return {
-        nome: document.getElementById('nome').value,
+        name: document.getElementById('nome').value,
         email: document.getElementById('email').value,
-        celular: document.getElementById('celular').value,
-        cidade: document.getElementById('cidade').value,
+        phone: document.getElementById('celular').value,
+        city: document.getElementById('cidade').value,
         index: document.getElementById('nome').dataset.index
     }
 };

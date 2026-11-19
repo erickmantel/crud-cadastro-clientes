@@ -1,35 +1,59 @@
 export const validateEmail = (email) => {
-    const emailValor = email.trim();
-    if (emailValor.length === 0) return false; 
+    const sanitizedEmail = email.trim().toLowerCase();
+    if (sanitizedEmail.length === 0) return "REQUIRED"; 
     const moldeEmail = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
-    return moldeEmail.test(emailValor);  
+    if (moldeEmail.test(sanitizedEmail)){
+        return true; 
+    }else{
+        return "INVALID_FORMAT"
+    };
+      
 };
 
-export const validateName = (nome) => {
-    const nomeValor = nome.trim()    
-    if (nomeValor.length === 0) return false;
+export const validateName = (name) => {
+    const sanitizedName = name.trim()    
+    if (sanitizedName.length === 0) return "REQUIRED";
     const moldeNome = /^[A-Za-zÀ-ÿ\s]{3,120}$/;
-    return moldeNome.test(nomeValor)
+    if (moldeNome.test(sanitizedName)){
+        return true; 
+    }else{
+        return "INVALID_FORMAT"
+    }
 };
 
-export const validatePhone = (celular) => {
-    return true;
+export const validatePhone = (phone) => {
+    const sanitizedPhone = phone.replace(/\s+/g, "");
+    if (sanitizedPhone.length === 0) return "REQUIRED";
+    const moldePhone = /^[0-9]{10,13}$/;
+    if (moldePhone.test(sanitizedPhone)) {
+        return true; 
+    } else{
+        return "INVALID_FORMAT";
+    }
 };
 
-export const validateCity = (cidade) => {
-    return true;
+export const validateCity = (city) => {
+    const sanitizedCity = city.trim()
+    if (sanitizedCity.length === 0) return "REQUIRED";
+    const moldeCity = /^[A-Za-zÀ-ÿ\s]{2,120}$/;
+    if (moldeCity.test(sanitizedCity)){
+        return true; 
+    }else{
+        return "INVALID_FORMAT";
+    }
 };
 
-export const isValidForm = (client) => {
-    return validateEmail(client.email) &&
-           validateName(client.nome) &&
-           validatePhone(client.celular) &&
-           validateCity(client.cidade);
+export const isValidForm = (clientData) => {
+    /*console.log({
+        email: validateEmail(clientData.email),
+        nome: validateName(clientData.name),
+        celular: validatePhone(clientData.phone),
+        cidade: validateCity(clientData.city)
+    });*/
+    const erros = {};
+    const emailResult = validateEmail(clientData.email);
+    const nameResult = validateName(clientData.name);
+    const phoneResult = validatePhone(clientData.phone);
+    const cityResult = validateCity(clientData.city);
+    if()
 };
-
-responseService{
-    email:
-    nome:
-    celular:
-    cidade:
-}
