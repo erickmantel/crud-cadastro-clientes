@@ -1,11 +1,11 @@
 import { readClient, deleteClient, createClient, updateClient } from './model.js';
-import { openModal, closeModal, updateTable, fillFields, editNameModal, getClientFormData } from './view.js';
+import { openModal, closeModal, updateTable, fillFields, editNameModal, getClientFormData, renderFormErros } from './view.js';
 import { isValidForm } from './service.js';
 
 const editClient = (index) => {
     const client = readClient()[index];
     client.index = index;
-    editNameModal(client.nome);
+    editNameModal(client.name); 
     fillFields(client);
     openModal();
 };
@@ -17,7 +17,7 @@ export const editDelete = (event) => {
             editClient(index);
         } else {
             const client = readClient()[index];
-            const response = confirm(`Têm certeza que deseja excluir o cliente ${client.nome}?`);
+            const response = confirm(`Têm certeza que deseja excluir o cliente ${client.name}?`);
             if (response) {
                 deleteClient(index);
                 updateTable();
@@ -28,16 +28,23 @@ export const editDelete = (event) => {
 
 export const saveClient = () => {
     const clientData = getClientFormData();  
-    if (isValidForm(clientData)) {
+    const erros = isValidForm(clientData); 
+    const hasErrors = Object.keys(erros).length > 0; 
+
+    if (hasErrors){
+        renderFormErros(erros);
+    }else{
         if (clientData.index === 'new') {
             createClient(clientData);
             updateTable();
             closeModal();
-        } else {
+        }else {
             updateClient(clientData.index, clientData);
             updateTable();
             closeModal();
         }
     }
+
+    
 };
 

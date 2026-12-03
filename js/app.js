@@ -4,10 +4,10 @@ import {editDelete, saveClient} from './controller.js';
 import {validateEmail, validateName, validatePhone, validateCity} from './service.js';
 
 updateTable();
-
+//isso aqui tudo têm que ir lá pra view
 document.getElementById('cadastrarCliente').addEventListener('click', openModal);
 document.getElementById('close-modal').addEventListener('click', closeModal);
-document.getElementById('cancelar').addEventListener('click', closeModal);
+//document.getElementById('cancelar').addEventListener('click', closeModal);
 document.getElementById('salvar').addEventListener('click', saveClient);
 document.querySelector('#tableClient>tbody').addEventListener('click', editDelete);
 /*

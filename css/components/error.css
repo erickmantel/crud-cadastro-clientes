@@ -1,0 +1,12 @@
+.error-container{
+    height:auto; 
+    width: 300px;
+    background-color: gray;
+    border: 1px gray solid;
+    /*display: none;*/
+}
+
+.error-active{
+    opacity: 1;
+    
+}

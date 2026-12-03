@@ -7,10 +7,6 @@ export const openModal = () => {
 export const closeModal = () => {
     document.querySelector('.modal-header > h2').innerHTML = 'Novo Cliente';
     document.getElementById('modal').classList.remove('active');
-    const inputEmail = document.getElementById('email');
-    if (inputEmail) {
-        inputEmail.setCustomValidity('');
-    }
     clearFields();
 };
 
@@ -29,10 +25,10 @@ const clearFields = () => {
 const creatRow = (client, index) => {
     const newRow = document.createElement('tr');
     newRow.innerHTML = `
-    <td>${client.nome}</td>
+    <td>${client.name}</td>
     <td>${client.email}</td>
-    <td>${client.celular}</td>
-    <td>${client.cidade}</td>
+    <td>${client.phone}</td>
+    <td>${client.city}</td>
     <td>
         <button type="button" class="button btn-save" id="edit-${index}" >Editar</button>
         <button type="button" class="button btn-cancel" id="delete-${index}" >Excluir</button>
@@ -46,18 +42,17 @@ const clearTable = () => {
     rows.forEach(row => row.remove());
 };
 
-export const fillFields = (client) => {
-    document.getElementById('nome').value = client.nome;
+export const fillFields = (client) => {   
+    document.getElementById('nome').value = client.name;
     document.getElementById('email').value = client.email;
-    document.getElementById('celular').value = client.celular;
-    document.getElementById('cidade').value = client.cidade;
+    document.getElementById('celular').value = client.phone;
+    document.getElementById('cidade').value = client.city;
     document.getElementById('nome').dataset.index = client.index;
 };
 
 export const editNameModal = (nameClient) => {
     document.querySelector('.modal-header > h2').innerHTML = `Editando ${nameClient}`;
 };
-
 
 export const getClientFormData = () => {
     return {
@@ -69,6 +64,17 @@ export const getClientFormData = () => {
     }
 };
 
-const renderValidation = (fieldId, isValid) => {
+export const renderFormErros = (erros) => {
     
+    console.log(Object.entries(erros));
+
+    Object.entries(erros).map(([campo, tipoErro]) => {
+        if (tipoErro === 'REQUIRED'){
+            return `${tipoErro}`;
+            
+        }
+    })
+    //Erro! Preencha o campo x.
+    //Erro! Formato do campo x invalido!
 }
+
