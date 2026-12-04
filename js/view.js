@@ -42,7 +42,7 @@ const clearTable = () => {
     rows.forEach(row => row.remove());
 };
 
-export const fillFields = (client) => {   
+export const fillFields = (client) => {
     document.getElementById('nome').value = client.name;
     document.getElementById('email').value = client.email;
     document.getElementById('celular').value = client.phone;
@@ -65,16 +65,23 @@ export const getClientFormData = () => {
 };
 
 export const renderFormErros = (erros) => {
-    
-    console.log(Object.entries(erros));
-
+    //console.log(Object.entries(erros));
+    const camposRequired = [];
+    const camposInvalidFormat = [];
     Object.entries(erros).map(([campo, tipoErro]) => {
-        if (tipoErro === 'REQUIRED'){
-            return `${tipoErro}`;
-            
+        if (tipoErro === 'REQUIRED') {
+            camposRequired.push(campo);          
+        }else if (tipoErro === "INVALID_FORMAT"){
+            camposInvalidFormat.push(campo);
         }
     })
-    //Erro! Preencha o campo x.
-    //Erro! Formato do campo x invalido!
+    
+    console.log({ camposRequired, camposInvalidFormat });
 }
 
+
+
+
+//Agrupar campos por categoria de erro pra exibir na tela, e guardar tudo em uma variavel antes de emitir isso.
+//Erro! Preencha o campo x.
+//Erro! Formato do campo x invalido!
