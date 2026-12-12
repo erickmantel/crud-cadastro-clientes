@@ -75,13 +75,42 @@ export const renderFormErros = (erros) => {
             camposInvalidFormat.push(campo);
         }
     })
-    
-    console.log({ camposRequired, camposInvalidFormat });
+    const rotuloCampos = {
+        name: 'nome',
+        email: 'e-mail',
+        phone: 'telefone',
+        city: 'cidade',
+    };
+    const formatarListaCampos = (campos, rotulo) => {
+        const primeirosValores = camposRequired.slice(0, -1).join(", ");
+        
+
+        return `${anteriores} e ${ultimo}`
+    }
+    //Erro Required
+    if (camposRequired.length === 1){
+        console.log(`Erro! Preencha o campo ${camposRequired}.`);
+    }else if(camposRequired.length > 1){
+        const primeirosValores = camposRequired.slice(0, -1).join(", ");
+        const ultimoValor = camposRequired[camposRequired.length - 1];
+        const listaFormatada = `${primeirosValores} e ${ultimoValor}`;
+        console.log(`Erro! Preencha os campos ${listaFormatada}.`);
+    }
+    //Erro InvalidFormat
+    if (camposInvalidFormat.length === 1){
+        console.log(`Erro! Preencha o campo ${camposRequired}.`);
+    }else if(camposRequired.length > 1){
+        const primeirosValores = camposInvalidFormat.slice(0, -1).join(", ");
+        const ultimoValor = camposInvalidFormat[camposInvalidFormat.length - 1];
+        const listaFormatada = `${primeirosValores} e ${ultimoValor}`;
+        console.log(`Erro! Preencha os campos ${listaFormatada}.`);
+    }
+
+
+    /*console.log(`Quantidade de erros 'REQUIRED' = ${camposRequired.length}`)
+    console.log(camposInvalidFormat.length)*/
+
+    //console.log({ camposRequired, camposInvalidFormat });
 }
-
-
-
-
-//Agrupar campos por categoria de erro pra exibir na tela, e guardar tudo em uma variavel antes de emitir isso.
 //Erro! Preencha o campo x.
 //Erro! Formato do campo x invalido!
