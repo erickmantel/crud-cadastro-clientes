@@ -16,6 +16,8 @@ button{
 .btn-save{
     background-color: #84a88c;
     margin-right: 10px;
+    height: 30px;
+    justify-self: right;
 }
 
 .btn-cancel{

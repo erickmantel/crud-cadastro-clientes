@@ -83,6 +83,7 @@ export const renderFormErros = (erros) => {
     };
     const formatarListaCampos = (campos, rotulos) => {
         const nomes = campos.map((campos) => rotulos[campos] ?? campo);
+        if (nomes.length === 1) return nomes[0];
         const anteriores = nomes.slice(0, -1).join(", ");
         const ultimo = nomes[nomes.length - 1];
         return `${anteriores} e ${ultimo}`;
@@ -91,15 +92,15 @@ export const renderFormErros = (erros) => {
     if (camposRequired.length > 0){
         const listaFormatada = formatarListaCampos(camposRequired, rotuloCampos);
         if (camposRequired === 1){
-            console.log(`Erro! Preencha o campo ${listaFormatada}`)
+            console.log(`Erro! Preencha o campo ${listaFormatada}.`)
         }else {
-            console.log(`Erro! Preencha os campos ${listaFormatada}`);
+            console.log(`Erro! Preencha os campos ${listaFormatada}.`);
         }
     };
 
     if (camposInvalidFormat.length > 0){
         const listaFormatada = formatarListaCampos(camposInvalidFormat, rotuloCampos);
-        if (camposRequired === 1){
+        if (camposInvalidFormat.length === 1){
             console.log(`Erro! Formato do campo ${listaFormatada} invalido!`);
         }else {
             console.log(`Erro! Formato dos campos ${listaFormatada} invalido!`);

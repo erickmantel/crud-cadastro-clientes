@@ -1,12 +1,13 @@
-.error-container{
-    height:auto; 
-    width: 300px;
+.error-container{  
+    height:60px; 
+    width: 250px;
     background-color: gray;
-    border: 1px gray solid;
-    /*display: none;*/
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    justify-self: center;
+    //display: none;
 }
 
 .error-active{
     opacity: 1;
-    
 }
