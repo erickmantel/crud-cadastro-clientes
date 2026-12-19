@@ -5,7 +5,7 @@ import {validateEmail, validateName, validatePhone, validateCity} from './servic
 
 updateTable();
 //isso aqui tudo têm que ir lá pra view
-document.getElementById('cadastrarCliente').addEventListener('click', openModal);
+document.getElementById('cadastrarCliente').addEventListener('click', openModal);     
 document.getElementById('close-modal').addEventListener('click', closeModal);
 //document.getElementById('cancelar').addEventListener('click', closeModal);
 document.getElementById('salvar').addEventListener('click', saveClient);

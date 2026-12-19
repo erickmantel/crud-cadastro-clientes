@@ -64,10 +64,17 @@ export const getClientFormData = () => {
     }
 };
 
+export const openError = () => {
+    //Escrever dentro do elemento antes de error-active.
+
+
+    document.getElementById('error-container').classList.add('error-active');
+}
+
 export const renderFormErros = (erros) => {
-    //console.log(Object.entries(erros));
         const camposRequired = [];
         const camposInvalidFormat = [];
+    //Aqui vai manipular o objeto usando map e preencher os campos.
     Object.entries(erros).map(([campo, tipoErro]) => {
         if (tipoErro === 'REQUIRED') {
             camposRequired.push(campo);          
@@ -88,25 +95,27 @@ export const renderFormErros = (erros) => {
         const ultimo = nomes[nomes.length - 1];
         return `${anteriores} e ${ultimo}`;
     }
-
+    const msgErro = [];
     if (camposRequired.length > 0){
         const listaFormatada = formatarListaCampos(camposRequired, rotuloCampos);
-        if (camposRequired === 1){
-            console.log(`Erro! Preencha o campo ${listaFormatada}.`)
+        
+        if (camposRequired.length === 1){
+            msgErro.push(`Erro! Preencha o campo ${listaFormatada}.`);
+            console.log(`${msgErro}`)
         }else {
-            console.log(`Erro! Preencha os campos ${listaFormatada}.`);
+            msgErro.push = [`Erro! Preeencha os campos ${listaFormatada}.`];
+            console.log(`${msgErro}`);
         }
     };
 
     if (camposInvalidFormat.length > 0){
         const listaFormatada = formatarListaCampos(camposInvalidFormat, rotuloCampos);
         if (camposInvalidFormat.length === 1){
-            console.log(`Erro! Formato do campo ${listaFormatada} invalido!`);
+            msgErro.push(`Erro! Formato do campo ${listaFormatada} invalido!`);
+            console.log(`${msgErro}`);
         }else {
-            console.log(`Erro! Formato dos campos ${listaFormatada} invalido!`);
+            msgErro.push(`Erro! Forma dos campos ${listaFormatada} invalido!`);
+            console.log(`${msgErro}`);
         }
     };
 }
-
-//Erro! Preencha o campo x.
-//Erro! Formato do campo x invalido!
